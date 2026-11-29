@@ -1,0 +1,147 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Test of the LaTeX altsubsup package
+% General test
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+\title{Test of the \textsf{altsubsup} package:\texorpdfstring{\\}{} General test}
+\author{Julien Labb\'e}
+
+\UseName {sys_if_engine_opentype:TF}
+  {
+    %% lualatex/xelatex
+    \usepackage{unicode-math}
+    % \usepackage{fontspec,lua-unicode-math}
+  }
+  {
+    %%% pdflatex
+    \usepackage[T1]{fontenc}
+  }
+
+%% test options
+\usepackage{altsubsup}
+% \usepackage[nolua]{altsubsup}
+% \usepackage[mode=unknow-mode, unkown-option]{altsubsup}
+
+\usepackage{altsubsup-doc}
+\UseName {sys_if_engine_opentype:F}
+  {
+    %%% pdflatex
+    \lstset{%
+      extendedchars=false,
+      inputencoding={utf8},
+      literate=% from https://tex.stackexchange.com/q/39640/
+      {é}{{\'e}}1%
+      {à}{{\'a}}1%
+      {ç}{{\cc}}1%
+      {ù}{{\'u}}1%
+      {ö}{{\"o}}1%
+      {ñ}{{\~n}}1%
+      {ß}{{\ss}}1%
+    }
+  }
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+
+\section{Default}
+
+\begin{dispExample}
+$ x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\\[1em]
+
+$ P_[élec] \qquad x^[text with spaces and non ascii chars éàçùöñß] $
+\end{dispExample}
+
+\section{Alternative formats}
+
+\subsection{Key-value interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\altsubsupset{command = \colorize[red]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{put-left = \colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-command = \colorize[teal]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-put-left = \colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-command = \colorize[purple]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-put-left = \colorize[purple]{alt~sup:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\subsection{Command interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\SetAltSubSupCommands{\colorize[red]}
+$x^[ab, c]_[de, f]$
+\SetAltSubSupCommands*{\colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand{\colorize[teal]}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand*{\colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand{\colorize[purple]}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand*{\colorize[purple]{alt~sup:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\section{Ensure the prime symbol still works}
+
+\subsection{Standard superscript}
+
+\begin{dispExample}
+$ x^2 \qquad x'^2 \qquad x''^2 \qquad x'''^{sup}$ \\[1em]
+\end{dispExample}
+
+\subsection{Alternative superscript}
+
+\newif\ifluamode
+
+\ExplSyntaxOn
+\str_if_eq:VnTF \g__altsubsup_mode_str { lua }
+  { \legacy_if_set_true:n  { luamode } }
+  { \legacy_if_set_false:n  { luamode } }
+\ExplSyntaxOff
+
+\ifluamode
+
+\subsubsection{lua mode: double superscript error}
+
+%% uncomment to test
+% $ x'^[sup] $
+
+\begin{dispListing}
+$ x'^[sup] $
+
+./general.tex:128: Double superscript.
+\end{dispListing}
+
+\else
+
+\subsubsection{non-lua mode: bad output}
+
+\begin{dispExample}
+$ x'^[sup] $
+\end{dispExample}
+
+\fi
+
+\subsubsection{Workaround}
+
+\begin{dispExample}
+$ {x'}^[sup] $
+\end{dispExample}
+
+\end{document}

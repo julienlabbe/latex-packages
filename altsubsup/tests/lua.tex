@@ -1,0 +1,164 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Test of the LaTeX altsubsup package
+% lua mode
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+\title{Test of the \textsf{altsubsup} package:\texorpdfstring{\\}{} \textsf{lua} mode}
+\author{Julien Labb\'e}
+
+\usepackage{altsubsup}
+
+\usepackage{altsubsup-doc}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Default}
+
+\begin{dispExample}
+$ x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\\[1em]
+
+$ P_[élec] \qquad x^[text with spaces and non ascii chars éàçùöñß] $
+\end{dispExample}
+
+\section{Script selection}
+
+\subsection{Initial setting}
+
+\begin{dispExample}
+$ x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\end{dispExample}
+
+\subsection{Only subscripts}
+
+\altsubsupset{only-subscripts}
+
+\begin{dispExample}
+\altsubsupset{only-subscripts}
+$ x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\end{dispExample}
+
+\subsection{Only superscripts}
+
+\altsubsupset{only-superscripts}
+
+\begin{dispExample}
+\altsubsupset{only-superscripts}
+$ x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\end{dispExample}
+
+\subsection{Disabled}
+
+\altsubsupset{disable}
+
+\begin{dispExample}
+\altsubsupset{disable}
+$ x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\end{dispExample}
+
+\subsection{Re-enabled for both subscripts and superscripts}
+
+\altsubsupset{subscripts-and-superscripts}
+
+\begin{dispExample}
+\altsubsupset{subscripts-and-superscripts}
+$ x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\end{dispExample}
+
+\section{Alternative formats}
+
+\subsection{Key-value interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\altsubsupset{command = \colorize[red]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{put-left = \colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-command = \colorize[teal]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-put-left = \colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-command = \colorize[purple]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-put-left = \colorize[purple]{alt~sup:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\subsection{Command interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\SetAltSubSupCommands{\colorize[red]}
+$x^[ab, c]_[de, f]$
+\SetAltSubSupCommands*{\colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand{\colorize[teal]}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand*{\colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand{\colorize[purple]}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand*{\colorize[purple]{alt~sup:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\section{Ensure the prime symbol still works}
+
+\subsection{Standard superscript}
+
+\begin{dispExample}
+$ x^2 \qquad x'^2 \qquad x''^2 \qquad x'''^{sup}$ \\[1em]
+\end{dispExample}
+
+\subsection{Alternative superscript}
+
+\subsubsection{Double superscript error}
+
+%% uncomment to test
+% $ x'^[sup] $
+
+\begin{dispListing}
+$ x'^[sup] $
+
+./lua.tex:128: Double superscript.
+\end{dispListing}
+
+\subsubsection{Workaround}
+
+\begin{dispExample}
+$ {x'}^[sup] $
+\end{dispExample}
+
+\section{Test inside sections}
+
+\subsection{Test before \texttt{altsubsupset}: $x_[sub]$, $y^[sup]$}
+
+\begin{dispListing}
+\altsubsupset{
+  command = \mathcolor{red}
+}
+\end{dispListing}
+
+\altsubsupset{
+  command = \mathcolor{red}
+}
+
+\subsection{Test after \texttt{altsubsupset}: $x_[sub]$, $y^[sup]$}
+
+\section{Nested brackets}
+
+\begin{dispExample}
+$ x_[f[0]] \qquad x^[f[0]] \qquad x_[{f[0]}] \qquad x^[{f[0]}]$
+\end{dispExample}
+
+\end{document}

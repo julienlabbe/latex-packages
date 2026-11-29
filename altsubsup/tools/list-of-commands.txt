@@ -1,4 +1,12 @@
+altsubsupset
 SetAltSubscriptCommand
 SetAltSuperscriptCommand
 SetAltSubSupCommands
-pr@m@s
+leftbracket
+altsubsup_alt_subscript:w
+altsubsup_alt_superscript:w
+altsubsup_patch_macro_catcodes:N
+altsubsup_prime:
+altsubsup_subscript:w
+altsubsup_superscript:w
+altsubsup_use_letter:n

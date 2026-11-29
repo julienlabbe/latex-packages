@@ -1,4 +1,12 @@
-subscript
-superscript
 both
+mode
+nolua
+only-subscripts
+only-superscripts
 spbmark
+spbmark-style
+spbmark-subscript-style
+spbmark-superscript-style
+subscript
+subscripts-and-superscripts
+superscript

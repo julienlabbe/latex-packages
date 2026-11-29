@@ -16,5 +16,6 @@
 *.fls
 *.mst
 *.tcbtemp
+*.xdv
 # emacs files
 **/.auctex-auto/

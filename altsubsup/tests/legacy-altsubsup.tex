@@ -7,17 +7,16 @@
 \author{Julien Labb\'e}
 
 %%% test options
+
 \usepackage{altsubsup}
 % \usepackage[both]{altsubsup}
 % \usepackage[subscript]{altsubsup}
 % \usepackage[superscript]{altsubsup}
+% \usepackage[nolua, both]{altsubsup}
+% \usepackage[nolua, subscript]{altsubsup}
+% \usepackage[nolua, superscript]{altsubsup}
 
 \usepackage{xcolor}
-
-%% test catcode warnings
-% \usepackage{subtext}
-% \catcode`\_=12
-% \catcode`\^=12
 
 \begin{document}
 \maketitle
@@ -37,7 +36,7 @@
 \begin{center}
   \begin{tabular}{lccc}
     \hline
-    input & \verb|x_a^b| & \verb|x_{ab, c}^{de, f}|   & \verb|x_[ab, c]^[de, f]| \\
+    input & \verb|x_a^b| & \verb|x_{ab, c}^{de, f}|   & \verb|x_|\verb|[ab, c]^|\verb|[de, f]| \\
     result & $x_a^b$ & $x_{ab, c}^{de, f}$  & $x_[ab, c]^[de, f]$ \\
     \hline
   \end{tabular}
@@ -64,7 +63,7 @@
 \begin{center}
   \begin{tabular}{lccc}
     \hline
-    input & \verb|x_a^b| & \verb|x_{ab, c}^{de, f}|   & \verb|x_[ab, c]^[de, f]| \\
+    input & \verb|x_a^b| & \verb|x_{ab, c}^{de, f}|   & \verb|x_|\verb|[ab, c]^|\verb|[de, f]| \\
     result & $x_a^b$ & $x_{ab, c}^{de, f}$  & $x_[ab, c]^[de, f]$ \\
     \hline
   \end{tabular}
@@ -78,7 +77,7 @@
 \begin{center}
   \begin{tabular}{lccc}
     \hline
-    input & \verb|x_a^b| & \verb|x_{ab, c}^{de, f}|   & \verb|x_[ab, c]^[de, f]| \\
+    input & \verb|x_a^b| & \verb|x_{ab, c}^{de, f}|   & \verb|x_|\verb|[ab, c]^|\verb|[de, f]| \\
     result & $x_a^b$ & $x_{ab, c}^{de, f}$  & $x_[ab, c]^[de, f]$ \\
     \hline
   \end{tabular}
@@ -87,26 +86,13 @@
 % restore defaults
 \SetAltSubSupCommands{\text}
 
-\section{Ensure that prime symbol's still working}
-
-\subsection{Standard command}
+\section{Ensure the prime symbol still works}
 
 \begin{center}
   \begin{tabular}{lccc}
     \hline
     input & \verb|x'^2| & \verb|x''^2| & \verb|x'''^{sup}| \\
     result & $x'^2$ & $x''^2$ & $x'''^{sup}$  \\
-    \hline
-  \end{tabular}
-\end{center}
-
-\subsection{Alternate brackets command}
-
-\begin{center}
-  \begin{tabular}{lcc}
-    \hline
-    input & \verb|x'^[sup]| & \verb|{x'}^[sup]| \\
-    result & $x'^[sup]$ & ${x'}^[sup]$ \\
     \hline
   \end{tabular}
 \end{center}

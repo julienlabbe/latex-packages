@@ -4,102 +4,214 @@
 %%
 %% The original source files were:
 %%
-%% altsubsup.dtx  (with options: `package')
+%% altsubsup.dtx  (with options: `package,prefix')
 %% 
 %% This is a generated file.
 %% 
-%% Copyright (C) 2022-2024 by Julien Labbé <Julien.Labbe@univ-grenoble-alpes.fr>
+%% Copyright (C) 2022-2026 by Julien Labbé <Julien.Labbe@univ-grenoble-alpes.fr>
 %% 
 %% This file may be distributed and/or modified under the conditions of the LaTeX
 %% Project Public License (LPPL), either version 1.3c of this license or (at your
 %% option) any later version. The latest version of this license is in the file
 %% https://www.latex-project.org/lppl.txt
 %% 
- \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{altsubsup}
-[2022/03/15 v1.1 Alternative and customisable formatting for subscripts and
-  superscripts]
-\newif\ifaltsbsp@subscript    \altsbsp@subscripttrue
-\newif\ifaltsbsp@superscript  \altsbsp@superscripttrue
-\newif\ifaltsbsp@spbmark      \altsbsp@spbmarkfalse
-\DeclareOption{subscript}   {\altsbsp@subscripttrue   \altsbsp@superscriptfalse}
-\DeclareOption{superscript} {\altsbsp@subscriptfalse  \altsbsp@superscripttrue }
-\DeclareOption{both}        {\altsbsp@subscripttrue   \altsbsp@superscripttrue }
-\DeclareOption{spbmark}     {\altsbsp@spbmarktrue}
-\DeclareOption*{\PackageWarning{altsubsup}{Unknown option \CurrentOption}}
-\ProcessOptions\relax
-\ifaltsbsp@spbmark
-  \RequirePackage{spbmark}
-\fi
-\AtBeginDocument{%
-  \begingroup\catcode`\_=8 \global\let\altsbsp@standardsub=_\endgroup
-  \begingroup\catcode`\^=7 \global\let\altsbsp@standardsup=^\endgroup
-  \ifaltsbsp@subscript
-    \ifnum\catcode`\_=8\else
-      \PackageWarning{altsubsup}{The character "_" does not have
-        its standard catcode\MessageBreak before the package altsubsup modifies
-        it. Something\MessageBreak might go wrong}
-    \fi
-    \catcode`\_=12 \mathcode`\_="8000
-  \fi%
-  \ifaltsbsp@superscript
-    \ifnum\catcode`\^=7\else
-      \PackageWarning{altsubsup}{The character "^" does not have
-        its standard catcode\MessageBreak before the package altsubsup modifies
-        it. Something\MessageBreak might go wrong}
-    \fi
-  \catcode`\^=12 \mathcode`\^="8000
-\fi%
-}
-\ifaltsbsp@subscript%
-\begingroup\lccode`\~=`\_\lowercase{\endgroup%
-  \def~}{\@ifnextchar[% dummy bracket ]
-  {\altsbsp@subwrapper}% bracket wrapper
-  {\altsbsp@standardsub}% standard form
-}%
-\fi
-\ifaltsbsp@superscript%
-\begingroup\lccode`\~=`\^\lowercase{\endgroup%
-  \def~}{\@ifnextchar[% dummy bracket ]
-  {\altsbsp@supwrapper}% bracket wrapper
-  {\altsbsp@standardsup}% standard form
-}%
-\fi
-\def\SetAltSubscriptCommand#1{\let\altsbsp@altsubcmd#1}%
-\ifaltsbsp@spbmark%
-  \defspbstyle{altsub}{}
-  \def\altsbsp@subwrapper[#1]{\sub[style=altsub]{\altsbsp@altsubcmd{#1}}}%
-\else
-  \def\altsbsp@subwrapper[#1]{\altsbsp@standardsub{\altsbsp@altsubcmd{#1}}}%
-\fi
-\def\SetAltSuperscriptCommand#1{\let\altsbsp@altsupcmd#1}%
-\ifaltsbsp@spbmark%
-  \defspbstyle{altsup}{}
-  \def\altsbsp@supwrapper[#1]{\super[style=altsup]{\altsbsp@altsupcmd{#1}}}%
-\else
-  \def\altsbsp@supwrapper[#1]{\altsbsp@standardsup{\altsbsp@altsupcmd{#1}}}%
-\fi
-\newcommand{\SetAltSubSupCommands}[1]{%
-  \SetAltSubscriptCommand{#1}%
-  \SetAltSuperscriptCommand{#1}%
-}
-\RequirePackage{amstext}%
-\SetAltSubSupCommands{\text}%
-\ifaltsbsp@superscript%
-\begingroup \catcode`\^=12%
-\gdef\altsbsp@pr@m@s{% copy of \@pr@m@s code from latex.ltx
-  \ifx'\@let@token
-    \expandafter\pr@@@s
-  \else
-    \ifx^\@let@token
-      \expandafter\expandafter\expandafter\pr@@@t
-    \else
-      \egroup
-    \fi
-  \fi}
-\endgroup
-\let\pr@m@s\altsbsp@pr@m@s
-\fi
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesExplPackage{altsubsup}{2026/11/29}{v2.0}
+{Alternative and customizable formatting for subscripts and superscripts}
+\msg_new:nnn { altsubsup } { unknown-choice }
+  {
+    the ~ choice ~ '#3' ~ is ~ unknown ~ for ~ the ~ option ~ '#1'. ~
+    Available ~ values : ~ #2.
+  }
+\str_new:N   \g__altsubsup_mode_str
+\bool_new:N  \l__altsubsup_subscript_bool
+\bool_new:N  \l__altsubsup_superscript_bool
+\bool_set_true:N \l__altsubsup_subscript_bool
+\bool_set_true:N \l__altsubsup_superscript_bool
+\sys_if_engine_luatex:TF
+  { \str_gset:Nn  \g__altsubsup_mode_str { lua } }
+  { \str_gset:Nn  \g__altsubsup_mode_str { active-symbols } }
+\keys_define:nn { altsubsup }
+  {
+    ,mode           .choices:nn =
+        { lua, active-symbols, active-delimiters }
+        { \str_gset_eq:NN \g__altsubsup_mode_str \l_keys_choice_str }
+    ,mode           .usage:n    = load
+    ,nolua          .meta:n     = { mode = nolua }
+    ,mode / nolua   .meta:n     = { mode = active-symbols }
+    ,mode / unknown .code:n     =
+        \msg_error:nneee { altsubsup } { unknown-choice }
+            { mode }
+            { lua, ~ nolua, ~ active-symbols, ~ active-delimiters }
+            { \exp_not:n {#1} }
+    ,only-subscripts             .code:n  =
+      {
+        \bool_set_true:N  \l__altsubsup_subscript_bool
+        \bool_set_false:N \l__altsubsup_superscript_bool
+      }
+    ,subscript                   .meta:n  = only-subscripts
+    ,only-superscripts           .code:n  =
+      {
+        \bool_set_false:N \l__altsubsup_subscript_bool
+        \bool_set_true:N  \l__altsubsup_superscript_bool
+      }
+    ,superscript                 .meta:n  = only-superscripts
+    ,subscripts-and-superscripts .code:n  =
+      {
+        \bool_set_true:N \l__altsubsup_subscript_bool
+        \bool_set_true:N \l__altsubsup_superscript_bool
+      }
+    ,both                        .meta:n  = subscripts-and-superscripts
+    ,spbmark     .code:n =
+      {
+        \RequirePackage { spbmark }
+        \defspbstyle { altsub } { cmd = { \textnormal } }
+        \defspbstyle { altsup } { cmd = { \textnormal } }
+        \keys_define:nn { altsubsup }
+          {
+            ,spbmark-subscript-style   .code:n =
+              {
+                \cs_set:Npn \altsubsup_alt_subscript:w [ ####1 ]
+                  { \sub [ style = ##1 ] { ####1 } }
+              }
+            ,spbmark-superscript-style .code:n =
+              {
+                \cs_set:Npn \altsubsup_alt_superscript:w [ ####1 ]
+                  { \super [ style = ##1 ] { ####1 } }
+              }
+            ,spbmark-style             .meta:n =
+              {
+                ,spbmark-subscript-style   = ##1
+                ,spbmark-superscript-style = ##1
+              }
+          }
+        \hook_gput_code:nnn { package / altsubsup / after } { . }
+          {
+            \keys_set:nn { altsubsup }
+                {
+                  ,spbmark-subscript-style   = { altsub }
+                  ,spbmark-superscript-style = { altsup }
+                }
+          }
+      }
+    ,spbmark     .usage:n            = preamble
+  }
+\ProcessKeyOptions [ altsubsup ]
+\str_if_eq:VnTF \g__altsubsup_mode_str { lua }
+  {
+    \lua_load_module:n { altsubsup }
+    \bool_if:NT \l__altsubsup_subscript_bool   { \__altsubsup_enable_subscript: }
+    \bool_if:NT \l__altsubsup_superscript_bool { \__altsubsup_enable_superscript: }
+    \keys_define:nn { altsubsup }
+      {
+        ,only-subscripts             .code:n  =
+          {
+            \__altsubsup_enable_subscript:
+            \__altsubsup_disable_superscript:
+          }
+        ,only-superscripts           .code:n  =
+          {
+            \__altsubsup_disable_subscript:
+            \__altsubsup_enable_superscript:
+          }
+        ,subscripts-and-superscripts .code:n  =
+          {
+            \__altsubsup_enable_subscript:
+            \__altsubsup_enable_superscript:
+          }
+        ,disable                     .code:n  =
+          {
+            \__altsubsup_disable_subscript:
+            \__altsubsup_disable_superscript:
+          }
+      }
+  }
+  {
+    \file_input:n { altsubsup- \g__altsubsup_mode_str .code.tex }
+  }
+\NewDocumentCommand { \altsubsupset } { m }
+  {
+    \keys_set:nn { altsubsup } { #1 }
+  }
+\keys_if_exist:nnF { altsubsup } { command }
+  {
+    \keys_define:nn { altsubsup }
+      {
+        ,subscript-command    .code:n =
+          {
+            \cs_set:Npe \altsubsup_alt_subscript:w [ ##1 ]
+              {
+                \char_generate:nn { `\_ } { 8 } { \exp_not:n { #1 } { ##1 } }
+              }
+          }
+        ,subscript-put-left   .code:n =
+          {
+            \cs_set:Npe \altsubsup_alt_subscript:w [ ##1 ]
+              {
+                \char_generate:nn { `\_ } { 8 } { \exp_not:n { #1 } ##1 }
+              }
+          }
+        ,superscript-command  .code:n =
+          {
+            \cs_set:Npn \altsubsup_alt_superscript:w [ ##1 ]
+              {
+                \char_generate:nn { `\^ } { 7 } { \exp_not:n { #1 } { ##1 } }
+              }
+          }
+        ,superscript-put-left .code:n =
+          {
+            \cs_set:Npn \altsubsup_alt_superscript:w [ ##1 ]
+              {
+                \char_generate:nn { `\^ } { 7 } { \exp_not:n { #1 } ##1 }
+              }
+          }
+        ,command              .meta:n =
+          {
+            ,subscript-command    = { #1 }
+            ,superscript-command  = { #1 }
+          }
+        ,put-left             .meta:n =
+          {
+            ,subscript-put-left   = { #1 }
+            ,superscript-put-left = { #1 }
+          }
+      }
+  }
+\NewDocumentCommand { \SetAltSubscriptCommand } { s m }
+  {
+    \IfBooleanTF{ #1 }
+      {
+        \keys_set:nn { altsubsup } { subscript-put-left = { #2 } }
+      }
+      {
+        \keys_set:nn { altsubsup } { subscript-command = { #2 } }
+      }
+  }
+\NewDocumentCommand { \SetAltSuperscriptCommand } { s m }
+  {
+    \IfBooleanTF{ #1 }
+      {
+        \keys_set:nn { altsubsup } { superscript-put-left = { #2 } }
+      }
+      {
+        \keys_set:nn { altsubsup } { superscript-command = { #2 } }
+      }
+  }
+\NewDocumentCommand { \SetAltSubSupCommands } { s m }
+  {
+    \IfBooleanTF{ #1 }
+      {
+        \keys_set:nn { altsubsup } { put-left = { #2 } }
+      }
+      {
+        \keys_set:nn { altsubsup } { command = { #2 } }
+      }
+  }
+\RequirePackage { amstext }
+\keys_set:nn { altsubsup }
+  {
+    ,command = { \textnormal }
+  }
 \endinput
 %%
 %% End of file `altsubsup.sty'.

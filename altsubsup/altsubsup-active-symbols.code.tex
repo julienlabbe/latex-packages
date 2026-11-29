@@ -1,0 +1,161 @@
+%%
+%% This is file `altsubsup-active-symbols.code.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% altsubsup.dtx  (with options: `active-symbols,prefix')
+%% 
+%% This is a generated file.
+%% 
+%% Copyright (C) 2022-2026 by Julien Labbé <Julien.Labbe@univ-grenoble-alpes.fr>
+%% 
+%% This file may be distributed and/or modified under the conditions of the LaTeX
+%% Project Public License (LPPL), either version 1.3c of this license or (at your
+%% option) any later version. The latest version of this license is in the file
+%% https://www.latex-project.org/lppl.txt
+%% 
+\msg_new:nnn { altsubsup } { no-standard-catcode }
+  {
+    the ~ symbol ~ '#1' ~ does ~ not ~ have ~ its ~ standard ~ catcode ~ (#2) ~
+    before ~ the ~ package ~ altsubsup ~ modifies ~ it. ~ Something ~ might ~
+    go ~ wrong.
+  }
+\keys_define:nn { altsubsup }
+  {
+    ,no-catcode-warnings .bool_set_inverse:N = \l__altsubsup_warn_catcode_bool
+    ,no-catcode-warnings .initial:n          = false
+    ,no-catcode-warnings .usage:n            = preamble
+  }
+\msg_new:nnnn { altsubsup } { no-patch }
+  {
+    the ~ macro ~ #1 can't ~ be ~ patched.
+  }
+  {
+    Catcode ~ patching ~ is ~ limited ~ to ~ macros ~ without ~ arguments ~ or ~
+    commands ~ created ~ with ~ \token_to_str:N \NewDocumentCommand.
+  }
+\cs_new_protected:Npn \altsubsup_subscript:w
+  {
+    \peek_meaning:NTF [
+      {
+        \altsubsup_alt_subscript:w
+      }
+      {
+        \c_math_subscript_token
+      }
+  }
+\cs_new_protected:Npn \altsubsup_superscript:w
+  {
+    \peek_meaning:NTF [
+      {
+        \altsubsup_alt_superscript:w
+      }
+      {
+        \c_math_superscript_token
+      }
+  }
+\keys_define:nn { altsubsup }
+  {
+    ,only-subscripts             .usage:n = preamble
+    ,only-superscripts           .usage:n = preamble
+    ,subscripts-and-superscripts .usage:n = preamble
+  }
+\hook_gput_code:nnn { begindocument } { . }
+  {
+    \bool_if:NT \l__altsubsup_subscript_bool
+      {
+        \int_compare:nNnF { \char_value_catcode:n { `\_ } } = { 8 }
+          {
+            \bool_if:NT \l__altsubsup_warn_catcode_bool
+              {
+                \msg_warning:nnnn
+                  { altsubsup } { no-standard-catcode } { _ } { 8 }
+              }
+          }
+        \char_set_mathcode:nn { `\_ } { "8000 }
+        \char_set_active_eq:NN _ \altsubsup_subscript:w
+        \char_set_catcode_other:N _
+      }
+    \bool_if:NT \l__altsubsup_superscript_bool
+      {
+        \int_compare:nNnF { \char_value_catcode:n { `\^ } } = { 7 }
+          {
+            \bool_if:NT \l__altsubsup_warn_catcode_bool
+              {
+                \msg_warning:nnnn
+                  { altsubsup } { no-standard-catcode } { ^ } { 7 }
+              }
+          }
+        \char_set_mathcode:nn { `\^ } { "8000 }
+        \char_set_active_eq:NN ^ \altsubsup_superscript:w
+        \char_set_catcode_other:N ^
+      }
+  }
+\tl_new:N \g__altsubsup_std_prime_tl
+\cs_new_protected:Nn \altsubsup_prime:
+  {
+    \tl_set:Nn \l_tmpa_tl { \g__altsubsup_std_prime_tl }
+    \peek_analysis_map_inline:n
+      {
+        \int_case:nnF { ##2 }
+          {
+            { `' }
+            {
+              \tl_put_right:Nn \l_tmpa_tl { ' }
+            }
+            { `\^ }
+            {
+              \tl_put_right:Nn \l_tmpa_tl { \c_math_superscript_token }
+              \peek_analysis_map_break:n { \tl_use:N \l_tmpa_tl }
+            }
+          }
+          {
+            \peek_analysis_map_break:n { \tl_use:N \l_tmpa_tl ##1 }
+          }
+      }
+  }
+\group_begin:
+\char_set_catcode_active:N '
+\hook_gput_code:nnn { begindocument } { . }
+  {
+    \tl_gset_eq:NN \g__altsubsup_std_prime_tl '
+    \bool_if:NT \l__altsubsup_superscript_bool
+      { \char_gset_active_eq:NN ' \altsubsup_prime: }
+  }
+\group_end:
+\clist_map_inline:nn
+  {
+    unicode-math, unicode-math-luatex, unicode-math-xetex,
+  }
+  { \hook_gset_rule:nnnn { begindocument } { . } { after } { #1 } }
+\cs_new_protected:Nn \altsubsup_patch_macro_catcodes:N
+  {
+    \hook_gput_code:nnn { begindocument } { . }
+      {
+        \exp_args:Ne \str_if_empty:nTF { \cs_parameter_spec:N #1 }
+          {
+            \bool_if:NT \l__altsubsup_subscript_bool
+              {
+                \regex_replace_all:nnN { \cD\_ }{ \cO\_ } #1
+              }
+            \bool_if:NT \l__altsubsup_superscript_bool
+              {
+                \regex_replace_all:nnN { \cU\^ }{ \cO\^ } #1
+              }
+          }
+          {
+            \msg_warning:nnn { altsubsup } { no-patch } { #1 }
+          }
+      }
+  }
+\keys_define:nn { altsubsup }
+  {
+    ,patch-macro .code:n =
+      {
+        \clist_map_function:nN { #1 } \altsubsup_patch_macro_catcodes:N
+      }
+  }
+\endinput
+%%
+%% End of file `altsubsup-active-symbols.code.tex'.

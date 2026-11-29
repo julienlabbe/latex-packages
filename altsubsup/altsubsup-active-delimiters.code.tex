@@ -1,0 +1,235 @@
+%%
+%% This is file `altsubsup-active-delimiters.code.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% altsubsup.dtx  (with options: `active-delimiters,prefix')
+%% 
+%% This is a generated file.
+%% 
+%% Copyright (C) 2022-2026 by Julien Labbé <Julien.Labbe@univ-grenoble-alpes.fr>
+%% 
+%% This file may be distributed and/or modified under the conditions of the LaTeX
+%% Project Public License (LPPL), either version 1.3c of this license or (at your
+%% option) any later version. The latest version of this license is in the file
+%% https://www.latex-project.org/lppl.txt
+%% 
+\msg_new:nnn { altsubsup } { key-unavailable }
+  {
+    with ~ the ~ mode ~ '#1' the ~ key ~ '#2' ~ is ~ not ~ available ~ and ~
+    will ~ be ~ ignored.
+  }
+\msg_new:nnn { altsubsup } { delimiter-already-active }
+  {
+    the ~ delimiter ~ ' \tl_to_str:n { #1 } ' ~ was ~ already ~ active ~ when ~
+    defining ~ the ~ pair ~ ' \tl_to_str:n { #2 } '. ~ The ~  previous ~
+    definition ~ is ~ lost.
+  }
+\msg_new:nnn { altsubsup } { wrong-value }
+  {
+    wrong ~ value ~ for ~ the ~ key ~ '#1' ~ (read: ~ '#2'). ~ Ignored.
+  }
+\keys_if_exist:nnT { altsubsup } { spbmark-style }
+  {
+    \msg_warning:nnnn { altsubsup } { key-unavailable }
+      { active-delimiters } { spbmark }
+  }
+\cs_new_protected:Nn \__altsubsup_mathchardef:Nn
+  {
+    \tex_mathchardef:D #1 = #2 \scan_stop:
+  }
+\cs_generate_variant:Nn \__altsubsup_mathchardef:Nn { c }
+\bool_new:N \l__altsubsup_first_item_bool
+\cs_new_protected:Nn \__altsubsup_check_first:
+  {
+    \exp_after:wN \int_set:Nn
+    \exp_after:wN \l_tmpa_int
+    \exp_after:wN { \int_use:N \lastnodetype }
+    \int_compare:nNnTF { \l_tmpa_int } = { 15 }
+      { \bool_set_true:N   \l__altsubsup_first_item_bool }
+      { \bool_set_false:N  \l__altsubsup_first_item_bool }
+  }
+\tl_new:N \l__altsubsup_content_tl
+\tl_new:N \g__altsubsup_after_tl
+\cs_new_protected:Npn \__altsubsup_check_prime:w #1#2\q_stop:
+  {
+    \if_catcode:w #1 \c_group_end_token
+      \tl_set:Nn \l__altsubsup_content_tl { #2 }
+      \tl_gset:Nn \g__altsubsup_after_tl { #1 }
+    \else:
+      \tl_set:Nn \l__altsubsup_content_tl { #1 #2 }
+      \tl_gclear:N \g__altsubsup_after_tl
+    \fi:
+  }
+\cs_new_protected:Nn \__altsubsup_define_delimiters:nn
+  {
+    \cs_set_protected:cpn { __altsubsup_active_#1:w } ##1#2
+      {
+        \exp_after:wN \exp_after:wN \exp_after:wN
+        \c_group_begin_token
+        \__altsubsup_check_first:
+        \tl_if_empty:nTF { ##1 }
+          {
+            \tl_clear:N  \l__altsubsup_content_tl
+            \tl_gclear:N \g__altsubsup_after_tl
+            \use:c { __altsubsup_use_letter_#1: }
+          }
+          {
+            \__altsubsup_check_prime:w ##1 \q_stop:
+            \bool_if:NTF \l__altsubsup_first_item_bool
+              {
+                \mathchoice
+                  { \use:c { __altsubsup_use_letter_#1: } }
+                  { \use:c { __altsubsup_use_letter_#1: } }
+                  { \use:c { __altsubsup_use_alternative_#1: } }
+                  { \use:c { __altsubsup_use_alternative_#1: } }
+              }
+              { \use:c { __altsubsup_use_letter_#1: } }
+          }
+        \c_group_end_token
+        \tl_use:N \g__altsubsup_after_tl
+      }
+    \cs_if_exist:cTF { __altsubsup_use_letter_#1: }
+      {
+        \msg_warning:nnnn  { altsubsup } { delimiter-already-active }
+          { #1 } { #1#2 }
+      }
+      {
+        \hook_gput_code:nnn { begindocument } { . }
+          {
+            \int_new:c { __altsubsup_standard_mathcode_#1_int }
+            \int_set:cn
+              { __altsubsup_standard_mathcode_#1_int }
+              { \char_value_mathcode:n { `#1 } }
+            \__altsubsup_mathchardef:cn
+              { __altsubsup_letter_#1: }
+              { \char_value_mathcode:n { `#1 } }
+            \char_set_active_eq:nc { `#1 } { __altsubsup_active_#1:w }
+          }
+        \cs_new_protected:cn { __altsubsup_use_letter_#1: }
+          {
+            \use:c { __altsubsup_letter_#1: }
+            \tl_use:N \l__altsubsup_content_tl
+            \cs_if_exist_use:cF { __altsubsup_letter_#2: } { #2 }
+          }
+        \cs_new_eq:cc { __altsubsup_use_alternative_#1: } { __altsubsup_use_letter_#1: }
+      }
+    \keys_define:nn { altsubsup / #1#2 }
+      {
+        ,command  .code:n           =
+          {
+            \cs_set_protected:cpn { __altsubsup_use_alternative_#1: }
+              { ##1 { \l__altsubsup_content_tl } }
+          }
+        ,command  .value_required:n = true
+        ,put-left .code:n           =
+          {
+            \cs_set_protected:cpn { __altsubsup_use_alternative_#1: }
+              { ##1 \l__altsubsup_content_tl }
+          }
+        ,put-left .value_required:n = true
+        ,enable       .code:n           =
+          {
+            \hook_gput_code:nnn { begindocument } { . }
+              {
+                \char_set_mathcode:nn { `#1 }
+                  {
+                    "8000
+                  }
+              }
+          }
+        ,disable      .code:n           =
+          {
+            \hook_gput_code:nnn { begindocument } { . }
+              {
+                \char_set_mathcode:nn { `#1 }
+                  {
+                    \int_use:c { __altsubsup_standard_mathcode_#1_int }
+                  }
+              }
+          }
+      }
+    \keys_set:nn { altsubsup / #1#2 } { enable }
+  }
+\cs_generate_variant:Nn \__altsubsup_define_delimiters:nn { ee }
+\clist_map_inline:nn
+  {
+    unicode-math, unicode-math-luatex, unicode-math-xetex,
+  }
+  { \hook_gset_rule:nnnn { begindocument } { . } { after } { #1 } }
+\cs_new_protected:Nn \altsubsup_use_letter:n
+  {
+    \cs_if_exist_use:cF { __altsubsup_letter_#1: } { #1 }
+  }
+\keys_define:nn { altsubsup }
+  {
+    ,new-delimiters           .code:n =
+      {
+        \keyval_map_inline:nnn { #1 }
+          {
+            \__altsubsup_define_delimiters:ee
+              { \tl_head:n { ##1 } } { \tl_tail:n { ##1 } }
+          }
+          {
+            \__altsubsup_define_delimiters:ee
+              { \tl_head:n { ##1 } } { \tl_tail:n { ##1 } }
+            \keys_set:nn { altsubsup / ##1 } { ##2 }
+          }
+      }
+    ,define-letter-command    .code:n =
+        {
+          \keyval_map_inline:nnn { #1 }
+            {
+              \msg_warning:nnnn { altsubsup } { wrong-value }
+                { define-letter-command } { ##1 }
+            }
+            {
+              \bool_lazy_and:nnTF
+                { \tl_if_single_p:n { ##1 } }
+                { \tl_if_head_is_N_type_p:n { ##1 } }
+                {
+                  \cs_set_protected:Npn ##1 { \altsubsup_use_letter:n { ##2 } }
+                }
+                {
+                  \msg_warning:nnnn { altsubsup } { wrong-value }
+                    { define-letter-command } { ##1 ~=~ ##2 }
+                }
+            }
+        }
+    ,enable               .meta:nn = { altsubsup / [] } { enable }
+    ,disable              .meta:nn = { altsubsup / [] } { disable }
+    ,command              .meta:nn = { altsubsup / [] } { command = #1 }
+    ,put-left             .meta:nn = { altsubsup / [] } { put-left = #1 }
+    ,subscript-command    .code:n  =
+      {
+        \msg_warning:nnnn { altsubsup } { key-unavailable }
+          { active-delimiters } { subscript-command }
+      }
+    ,superscript-command  .code:n  =
+      {
+        \msg_warning:nnnn { altsubsup } { key-unavailable }
+          { active-delimiters } { superscript-command }
+      }
+    ,subscript-put-left   .code:n  =
+      {
+        \msg_warning:nnnn { altsubsup } { key-unavailable }
+          { active-delimiters } { subscript-put-left }
+      }
+    ,superscript-put-left .code:n  =
+      {
+        \msg_warning:nnnn { altsubsup } { key-unavailable }
+          { active-delimiters } { superscript-put-left }
+      }
+    ,spbmark              .code:n  =
+      {
+        \msg_warning:nnnn { altsubsup } { key-unavailable }
+          { active-delimiters } { spbmark }
+      }
+  }
+\__altsubsup_define_delimiters:nn { [ } { ] }
+\ProvideDocumentCommand { \leftbracket } { } { \altsubsup_use_letter:n { [ } }
+\cs_set_protected:Npn \lbrack { \altsubsup_use_letter:n { [ } }
+\endinput
+%%
+%% End of file `altsubsup-active-delimiters.code.tex'.

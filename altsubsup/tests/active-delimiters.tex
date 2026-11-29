@@ -1,0 +1,264 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Test of the LaTeX altsubsup package
+% active-delimiters mode
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+\title{Test of the \textsf{altsubsup} package:\texorpdfstring{\\}{} \textsf{active-delimiters} mode}
+\author{Julien Labb\'e}
+
+\usepackage[mode=active-delimiters, spbmark]{altsubsup}
+
+\altsubsupset{
+  spbmark
+}
+
+\usepackage{altsubsup-doc}
+\UseName {sys_if_engine_opentype:TF}
+  {
+    \usepackage{unicode-math}
+  }
+  {
+    %%% pdflatex
+    \lstset{%
+      extendedchars=false,
+      inputencoding={utf8},
+      literate=% from https://tex.stackexchange.com/q/39640/
+      {é}{{\'e}}1%
+      {à}{{\'a}}1%
+      {ç}{{\cc}}1%
+      {ù}{{\'u}}1%
+      {ö}{{\"o}}1%
+      {ñ}{{\~n}}1%
+      {ß}{{\ss}}1%
+    }
+  }
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Default}
+
+\begin{dispExample}
+$ x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\\[1em]
+
+$ P_[élec] \qquad x^[text with spaces and non ascii chars éàçùöñß] $
+\end{dispExample}
+
+\section{Alternative formats}
+
+\subsection{Key-value interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$ \qquad
+\altsubsupset{command = \colorize[red]}
+$x^[ab, c]_[de, f]$ \qquad
+\altsubsupset{put-left = \colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\subsection{Command interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$ \qquad
+\SetAltSubSupCommands{\colorize[red]}
+$x^[ab, c]_[de, f]$ \qquad
+\SetAltSubSupCommands*{\colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\subsection{Enable and disable alternative format}
+
+\begin{dispExample}
+$x^[ab, c]_[de, f]$ \qquad
+\altsubsupset{disable}
+$x^[ab, c]_[de, f]$ \qquad
+\altsubsupset{enable}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\section{Unsupported options}
+
+\subsection{Subscript}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-command = \colorize[teal]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-put-left = \colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand{\colorize[teal]}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand*{\colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\subsection{Superscript}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-command = \colorize[purple]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-put-left = \colorize[purple]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand{\colorize[purple]}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand*{\colorize[purple]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\section{Ensure the prime symbol still works}
+
+\subsection{Standard superscript}
+
+\begin{dispExample}
+$ x^2 \qquad x'^2 \qquad x''^2 \qquad x'''^{sup}$
+\end{dispExample}
+
+\subsection{Alternative superscript}
+
+\begin{dispExample}
+$ x'^[sup] \qquad x'''^[sup]$
+\end{dispExample}
+
+\section{Test inside sections}
+
+\subsection{Test before \texttt{altsubsupset}: $x_[sub]$, $y^[sup]$}
+
+\begin{dispListing}
+\altsubsupset{
+  command = \mathcolor{red}
+}
+\end{dispListing}
+
+\altsubsupset{
+  command = \mathcolor{red}
+}
+
+\subsection{Test after \texttt{altsubsupset}: $x_[sub]$, $y^[sup]$}
+
+\subsection{Non-paired brackets: $\lbrack$, $\leftbracket$}
+
+\section{Nested brackets}
+
+\emph{Paragraph ended before \leftbracket was complete}. error:
+\begin{dispListing}
+$ x_[f[0]] \qquad x^[f[0]] $
+\end{dispListing}
+
+\medskip
+
+No errors:
+\begin{dispExample}
+$ 
+ x_{f[0]} \qquad x^{f[0]} \qquad
+ x_[{f[0]}] \qquad x^[{f[0]}] \qquad
+ x_[{f\lbrack 0]}] \qquad x^[{f\lbrack 0]}] \qquad
+ x_[{f \left[ 0 \right]}]
+$
+\end{dispExample}
+
+\section{Test active brackets}
+
+\subsection{Max Chernoff's tests for brackets}
+
+Copied from \url{https://tex.stackexchange.com/a/719150/}.
+
+\bigskip
+
+\def\demo#1{& $\displaystyle#1$ & \texttt{\detokenize{#1}} \\}
+\def\longdemo#1{%
+    & \multicolumn{2}{l}{$\displaystyle#1$} \\
+    & \multicolumn{2}{l}{\rlap{\texttt{\detokenize{#1}}}} \\
+}
+\renewcommand\arraystretch{1.25}
+
+\begin{tabular}{r l l}
+  Regular brackets        \demo{[xyz]                 }[1em]
+  Regular scripts         \demo{a^{abc}_{def}         }[1em]
+  Script brackets         \demo{a^[text]_{abc}        }
+                          \demo{a^{abc}_[text]        }[1em]
+  Primed brackets         \demo{a'''^[text]_{abc}     }
+                          \demo{a'^{abc}_[text]       }[1em]
+  %% Use {braces} to make the brackets literal
+  Regular script brackets \demo{a^{[abc]}_{def}      }
+                          \demo{a_{[def]}^{abc}      }[1em]
+  %% Lone closing brackets are fine, lone opening brackets need some extra
+  %% care.
+  Lone brackets           \demo{]\infty, 0]           }
+                          \demo{\left[0, \infty\right[}
+                          \demo{xyz \left[\right.     }[1em]
+    %% Nested brackets need to be protected with braces
+  Nested brackets         \demo{[a{[b']}]             }
+                          \demo{[a]^[x{[y]}]          }[1em]
+  %% Optional arguments are unaffected
+  Optional Arguments      \demo{\sqrt[x]{y_[z]^z}     }[1em]
+  %% Works with multiple occurrences of [brackets] in a single expression
+  Complex Expression      \longdemo{abc^x + [def]'_[text] + \int'^[text]_{[ghi]}}
+\end{tabular}
+
+\subsection{Letter commands for left bracket}
+
+\begin{dispExample}
+$ \lbrack 0, \infty \lbrack \qquad \leftbracket 0, \infty \leftbracket $
+\end{dispExample}
+
+\subsection{Left bracket sizing}
+
+\begin{dispExample}
+$ \big[ \quad \Big[ \quad \bigg[ \quad \Bigg[ $ \\[2em]
+
+$ \displaystyle \left[\sum_{i=1}^{n-1} i\right] $\\[2em]
+
+$ \begin{bmatrix}
+  1 & 2 & 3 & 4 \\
+  4 & 5 & 7 & 7 \\
+  8 & 9 & 10 & 11
+  \end{bmatrix} $
+\end{dispExample}
+
+\section{New actives delimiters}
+
+\begin{dispExample}
+\altsubsupset {
+  new-delimiters = {
+    (),
+    <> = {command = {\mathcolor{teal}}},
+    || = {put-left = {\mathcolor{blue}{\ast}}}
+  }
+}
+
+$ x^(ab, c)_(de, f) \qquad x^<ab, c>_<de, f> \qquad x^|ab, c|_|de, f|$\\[1em]
+
+\altsubsupset {
+  () / command = {\mathcolor{purple}},
+  <> /disable,
+  || / command = {\mathcolor{blue}},
+ define-letter-command = {
+   \test,
+   test = dummy,
+   \testparen = (,
+   \testless = <,
+   \testbar = |,
+   \testdummy = dummy,
+ }
+}
+
+$ x^(ab, c)_(de, f) \qquad x^<ab, c>_<de, f> \qquad x^|ab, c|_|de, f|$\\[1em]
+
+$ \testparen \qquad \testless \qquad \testbar  \qquad \testdummy $
+\end{dispExample}
+
+\end{document}

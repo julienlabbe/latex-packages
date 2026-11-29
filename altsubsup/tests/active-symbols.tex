@@ -1,0 +1,151 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Test of the LaTeX altsubsup package
+% active-symbols mode
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+\title{Test of the \textsf{altsubsup} package:\texorpdfstring{\\}{} \textsf{active-symbols} mode}
+\author{Julien Labb\'e}
+
+\usepackage[mode=active-symbols]{altsubsup}
+
+\usepackage{derivative}
+
+\altsubsupset{
+  % ,no-catcode-warnings
+  , patch-macro = {\odv, \pdv}
+}
+
+\usepackage{altsubsup-doc}
+\UseName {sys_if_engine_opentype:F}
+  {
+    %%% pdflatex
+    \lstset{%
+      extendedchars=false,
+      inputencoding={utf8},
+      literate=% from https://tex.stackexchange.com/q/39640/
+      {é}{{\'e}}1%
+      {à}{{\'a}}1%
+      {ç}{{\cc}}1%
+      {ù}{{\'u}}1%
+      {ö}{{\"o}}1%
+      {ñ}{{\~n}}1%
+      {ß}{{\ss}}1%
+    }
+  }
+
+
+%% test catcode warnings
+% \usepackage{subtext}
+\catcode`\_=12
+\catcode`\^=12
+
+\begin{document}
+
+
+\maketitle
+
+\tableofcontents
+
+\section{Default}
+
+\begin{dispExample}
+$ x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f] $
+\\[1em]
+
+$ P_[élec] \qquad x^[text with spaces and non ascii chars éàçùöñß] $
+\end{dispExample}
+
+\section{Alternative formats}
+
+\subsection{Key-value interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\altsubsupset{command = \colorize[red]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{put-left = \colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-command = \colorize[teal]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{subscript-put-left = \colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-command = \colorize[purple]}
+$x^[ab, c]_[de, f]$
+\altsubsupset{superscript-put-left = \colorize[purple]{alt~sup:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\subsection{Command interface}
+
+\begin{dispExample}
+\DeclareDocumentCommand{\colorize}{ O{blue} m }{\mathcolor{#1}{#2}}
+
+$x^[ab, c]_[de, f]$
+\SetAltSubSupCommands{\colorize[red]}
+$x^[ab, c]_[de, f]$
+\SetAltSubSupCommands*{\colorize{alt:}}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand{\colorize[teal]}
+$x^[ab, c]_[de, f]$
+\SetAltSubscriptCommand*{\colorize[teal]{alt~sub:}}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand{\colorize[purple]}
+$x^[ab, c]_[de, f]$
+\SetAltSuperscriptCommand*{\colorize[purple]{alt~sup:}}
+$x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\section{Patch command catcodes}
+
+\begin{dispExample}
+  $ \odv{f}{x}_{x_1}^{x_2} \qquad \pdv{f}{x}_{x_1}^{x_2} $
+\end{dispExample}
+
+\section{Ensure the prime symbol still works}
+
+\subsection{Standard superscript}
+
+\begin{dispExample}
+$ x^2 \qquad x'^2 \qquad x''^2 \qquad x'''^{sup}$ \\[1em]
+\end{dispExample}
+
+\subsection{Alternative superscript}
+
+\subsubsection{Bad output}
+
+\begin{dispExample}
+$ x'^[sup] $
+\end{dispExample}
+
+\subsubsection{Workaround}
+
+\begin{dispExample}
+$ {x'}^[sup] $
+\end{dispExample}
+
+\section{Test inside sections}
+
+\subsection{Test before \texttt{altsubsupset}: $x_[sub]$, $y^[sup]$}
+
+\begin{dispListing}
+\altsubsupset{
+  command = \mathcolor{red}
+}
+\end{dispListing}
+
+\altsubsupset{
+  command = \mathcolor{red}
+}
+
+\subsection{Test after \texttt{altsubsupset}: $x_[sub]$, $y^[sup]$}
+
+\section{Nested brackets}
+
+\begin{dispExample}
+$ x_[{f[0]}] \qquad x^[{f[0]}]$
+\end{dispExample}
+
+\end{document}

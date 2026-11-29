@@ -8,7 +8,7 @@
 %% 
 %% This is a generated file.
 %% 
-%% Copyright (C) 2022-2024 by Julien Labbé <Julien.Labbe@univ-grenoble-alpes.fr>
+%% Copyright (C) 2022-2026 by Julien Labbé <Julien.Labbe@univ-grenoble-alpes.fr>
 %% 
 %% This file may be distributed and/or modified under the conditions of the LaTeX
 %% Project Public License (LPPL), either version 1.3c of this license or (at your
@@ -30,87 +30,99 @@
 \colorlet{altsbsp_lengths}{violet}
 \colorlet{altsbsp_options}{Definition} % from tcolorbox documentation
 \lstdefinestyle{lstaltsbspdoc}{%
-  language = [LaTeX]TeX,
-  columns         = flexible,
-  keywordstyle    = {\bfseries\color{altsbsp_darkblue}},
-  texcsstyle      = *{\bfseries\color{altsbsp_darkblue}},
-  commentstyle    = {\color{gray}},
-  identifierstyle = {\color{altsbsp_darkgreen}},
-  morekeywords    = {},% keywordsprefix needs a morekeywords before
-  keywordsprefix  = {\\},
-  literate        = *{\$}{{\textcolor{red}{\$}}}{1}
-                    {\&}{{\textcolor{red}{\&}}}{1}
-                    {\}}{{\textcolor{darkgray}{\}}}}{1}
-                    {\{}{{\textcolor{darkgray}{\{}}}{1}
-                    {\\\\}{{\textcolor{red}{\textbackslash\textbackslash}}}{2}
-                    {\%\ \ \ \ }{}0,
-  basicstyle      = \ttfamily\footnotesize,
-  frame           = none,
-  framesep        = 0pt,
-  aboveskip       = 0pt,
-  belowskip       = 0pt,
+  language = [LaTeX]TeX
+  ,alsoletter      = {_,:*},% for expl3  + starred version
+  ,columns         = flexible
+  ,keepspaces      = true
+  ,keywordstyle    = {\bfseries\color{altsbsp_darkblue}}
+  ,texcsstyle      = {\bfseries\color{altsbsp_darkblue}}
+  ,commentstyle    = {\color{gray}}
+  ,identifierstyle = {\color{altsbsp_darkgreen}}
+  ,morekeywords    = {}% keywordsprefix needs a morekeywords before
+  ,keywordsprefix  = {\\}
+  ,literate        = *{\$}{{\textcolor{red}{\$}}}{1}
+                     {\&}{{\textcolor{red}{\&}}}{1}
+                     {\}}{{\textcolor{darkgray}{\}}}}{1}
+                     {\{}{{\textcolor{darkgray}{\{}}}{1}
+                     {\\\\}{{\textcolor{red}{\textbackslash\textbackslash}}}{2}
+                     {\\UseName\{altsubsup_alt_subscript:w\}}{{\_}}{1}
+                     {\\UseName\{altsubsup_alt_superscript:w\}}{{\textasciicircum}}{1}
+                     {\%\ \ \ \ }{}0
+  ,basicstyle      = \ttfamily\footnotesize
+  ,frame           = none
+  ,framesep        = 0pt
+  ,aboveskip       = 0pt
+  ,belowskip       = 0pt
 }
 \lstdefinestyle{lstaltsbspcode}{%
-  style           = lstaltsbspdoc,
-  backgroundcolor = \color{altsbsp_beige},
-  breakindent     = 1cm,
-  numbers         = left,
-  numberstyle     = \scriptsize\ttfamily\color{gray},
-  aboveskip       = \smallskipamount,
-  belowskip       = \smallskipamount,
+  style           = lstaltsbspdoc
+  ,backgroundcolor = \color{altsbsp_beige}
+  ,breakindent     = 1cm
+  ,numbers         = left
+  ,numberstyle     = \scriptsize\ttfamily\color{gray}
+  ,aboveskip       = \smallskipamount
+  ,belowskip       = \smallskipamount
 }
 \tcbset{% copied and adapted from tcolorbox.doc.s_main.sty
-  documentation listing style=lstaltsbspdoc,%
-  doc keypath=altsubsup,
-  size=small,%
-  % verbatim ignore percent,
+  documentation listing style = lstaltsbspdoc
+  ,doc key prefix             =
+  ,size                       = small
+  % ,verbatim ignore percent
   %% styles
-  docexample/.style={%
-    bicolor jigsaw,
-    before skip balanced=\medskipamount,
-    after skip balanced=\medskipamount,
-    fonttitle=\bfseries,
-    fontlower=\normalfont,
-    halign lower=center,
-    colframe=altsbsp_darkblue,
-    colback=altsbsp_lavender,
-    colbacklower=white,
-    drop fuzzy shadow,
-  },
-  color key=altsbsp_keys,
-  color command=altsbsp_commands,
-  color length=altsbsp_lengths,
-  doc head key={fontlower=\footnotesize, collower=darkgray},
-  before doc body={\parskip=\smallskipamount},
+  ,docexample/.style          = {%
+    bicolor jigsaw
+    ,before skip balanced     = 0.5\baselineskip plus 2\baselineskip
+    ,after skip balanced      = 0.5\baselineskip plus 2\baselineskip
+    ,fonttitle                = \bfseries
+    ,fontlower                = \normalfont
+    ,halign lower             = center
+    ,colframe                 = altsbsp_darkblue
+    ,colback                  = altsbsp_lavender
+    ,colbacklower             = white
+    ,drop fuzzy shadow
+  }
+  ,color key                  = altsbsp_keys
+  ,color command              = altsbsp_commands
+  ,color length               = altsbsp_lengths
+  ,doc head key               = {fontlower = \footnotesize, collower = darkgray}
+  ,before doc body            = {\parskip = \smallskipamount}
+  ,doc raster          = {
+    ,raster before skip       = 12pt plus 24pt minus 2.0pt
+    ,raster after skip        = 6pt plus 12pt minus 2.0pt
+  }
 }
 \DeclareTotalTCBox{\code}{ v }
-  {
-    verbatim,
-    colframe=altsbsp_beige,
-    colback=altsbsp_beige,
-    sharp corners,
-    size=tight,
-    left=2pt,
-    right=2pt,
+  {%
+    verbatim
+    ,colframe = altsbsp_beige
+    ,colback  = altsbsp_beige
+    ,sharp corners
+    ,size     = tight
+    ,left     = 2pt
+    ,right    = 2pt
   }
   {%
-    \strut\lstinline[basicstyle=\ttfamily\small\color{altsbsp_darkblue}]!#1!%
+    \strut\lstinline[%
+      basicstyle = \ttfamily\small\color{altsbsp_darkblue}
+      ,literate  = {\\UseName\{altsubsup_alt_subscript:w\}}{{\_}}{1}
+                   {\\UseName\{altsubsup_alt_superscript:w\}}{{\textasciicircum}}{1}
+    ]!#1!%
   }
 \begin{filecontents*}{\jobname.mst}
 actual '='
 \end{filecontents*}
 \tcbset{%
-  index actual={=},
-  index colorize=true,
-  index gather all,
-  index format=pgfsection,
+  index actual    = {=}
+  ,index colorize = true
+  ,index gather all
+  ,index format   = pgfsection
 }
 \def\tcb@doc@index@pgfsection{%
   \def\index@prologue{%
     \section*{\kvtcb@text@index}\addcontentsline{toc}{section}{\kvtcb@text@index}
     {\small%
-      Entries listed in the categories ``commands" and ``internal macros" also
-      include references to package implementation. }
+      Entries listed in the categories ``commands'', ``internal macros'' and
+      ``keys'' also include references to package implementation. }
     \bigskip\par\noindent%
   }%
   \tcb@doc@index@pgf@%
@@ -127,6 +139,12 @@ actual '='
   \index{{Internal macros!#1=\tcbIndexPrintComC {#1}}}%
   \endgroup
 }
+\newcommand{\indexkey}[1]{%
+  \begingroup
+  \let\lst@UM\@empty%
+  \index{{Keys!#1=\tcbIndexPrintKeyC {#1}}}%
+  \endgroup
+}
 \newcommand{\indexlength}[1]{%
   \begingroup
   \let\lst@UM\@empty%
@@ -134,74 +152,145 @@ actual '='
   \endgroup
 }
 \let\macrocode\relax
-\lstnewenvironment{macrocode}{%
+\lstnewenvironment{macrocode}[1][]{%
   \lstset{%
-    name=macrocode,
-    firstnumber=auto,
-    style=lstaltsbspcode,
-    showlines=false,
-    keepspaces=true,
-    texcs       = [2]{% commands
-      SetAltSubscriptCommand,
-      SetAltSubSupCommands,
-      SetAltSuperscriptCommand,
-    },
-    index       = [2][texcs2],%
-    indexstyle  = [2]\indexmacro,%
-    texcs       = [3]{% lengths
-    },
-    index       = [3][texcs3],%
-    indexstyle  = [3]\indexlength,%
-    texcs       = [4]{% internal macros
-      ifaltsbsp@subscript,
-      altsbsp@subscripttrue,
-      ifaltsbsp@superscript,
-      altsbsp@superscripttrue,
-      ifaltsbsp@spbmark,
-      altsbsp@spbmarkfalse,
-      altsbsp@superscriptfalse,
-      altsbsp@subscriptfalse,
-      altsbsp@spbmarktrue,
-      altsbsp@standardsub,
-      altsbsp@standardsup,
-      altsbsp@subwrapper,
-      altsbsp@supwrapper,
-      altsbsp@altsubcmd,
-      altsbsp@altsupcmd,
-      altsbsp@pr@m@s
-    },
-    index       = [4][texcs4],%
-    indexstyle  = [4]\indexmacrointernal,%
-    moretexcs   = [5]{% other macros
-      pr@m@s
-    },
+    name          = macrocode
+    ,style        = lstaltsbspcode
+    ,showlines    = true
+    ,keepspaces   = true
+    ,texcs        = [2]{% commands
+      altsubsupset
+      ,leftbracket
+      ,lbrack
+      ,SetAltSubscriptCommand
+      ,SetAltSuperscriptCommand
+      ,SetAltSubSupCommands
+      ,SetAltSubscriptCommand*
+      ,SetAltSuperscriptCommand*
+      ,SetAltSubSupCommands*
+      ,altsubsup_alt_subscript:w
+      ,altsubsup_alt_superscript:w
+      ,altsubsup_patch_macro_catcodes:N
+      ,altsubsup_subscript:w
+      ,altsubsup_superscript:w
+      ,altsubsup_use_letter:n
+      ,altsubsup_prime:
+    }
+    ,index        = [2][texcs2]
+    ,indexstyle   = [2]\indexmacro
+    ,texcs        = [3]{}% lengths
+    ,index        = [3][texcs3]
+    ,indexstyle   = [3]\indexlength
+    ,texcs        = [4]{% internal macros (@@ → __altsubsup with DocStrip)
+      @@_check_first:
+      ,@@_check_prime:w
+      ,@@_define_delimiters:ee
+      ,@@_define_delimiters:nn
+      ,@@_disable_subscript:
+      ,@@_disable_superscript:
+      ,@@_enable_subscript:
+      ,@@_enable_superscript:
+      ,@@_mathchardef:cn
+      ,@@_mathchardef:Nn
+      ,g@@_after_tl
+      ,g@@_mode_str
+      ,g@@_std_prime_tl
+      ,l@@_content_tl
+      ,l@@_first_item_bool
+      ,l@@_subscript_bool
+      ,l@@_superscript_bool
+      ,l@@_warn_catcode_bool
+    }
+    ,index        = [4][texcs4]
+    ,indexstyle   = [4]\indexmacrointernal
+    ,morekeywords = [2]{%
+      both
+      ,command
+      ,define-letter-command
+      ,disable
+      ,enable
+      ,mode
+      ,new-delimiters
+      ,no-catcode-warnings
+      ,nolua
+      ,only-subscripts
+      ,only-superscripts
+      ,patch-macro
+      ,put-left
+      ,spbmark
+      ,spbmark-style
+      ,spbmark-subscript-style
+      ,spbmark-superscript-style
+      ,subscript
+      ,subscript-command
+      ,subscript-put-left
+      ,subscripts-and-superscripts
+      ,superscript
+      ,superscript-command
+      ,superscript-put-left
+    }
+    ,index        = [3][keywords2]
+    ,indexstyle   = [3]\indexkey
+    ,#1
   }
   \csname\@lst @SetFirstNumber\endcsname
 }{%
   \csname \@lst @SaveFirstNumber\endcsname
 }
+\NewDocumentCommand{\restartlinenumber} { O{1} } {%
+  \lstset{firstnumber = #1}%
+  \AddToHookNext{env/macrocode/after}{%
+    \lstset{firstnumber = auto}%
+  }%
+}%
 \DeclareDocumentEnvironment{macro}{m}{%
  \count@\escapechar \escapechar=-1
  \edef\macroname{\string#1}
  \escapechar\count@
  \marginpar{%
    \parbox{0.88\linewidth}{%
-     \scriptsize\flushright\ifcsdef{r@com:\macroname}{\refCom*{\macroname}}{\cs{\macroname}}%
+     \scriptsize\flushright\color{darkgray}
+     \rlap{%
+       \ifcsdef{r@com:\macroname}
+         {\refCom*{\macroname}}%
+         {\cs{\macroname}}%
+    }%
    }%
- }
+ }%
 }{% end of macro environment
 }
+\RenewDocumentCommand{\paragraph} { m } {%
+  \textsf{#1}\qquad%
+}
 \def\refDoc#1{\tcb@ref@doc{#1}}
-\newcommand{\pkg}[1]{\textsf{#1}}
+\NewDocumentCommand{\pkg}{ s O{#3} m }{%
+  \IfBooleanTF {#1}
+    {\textsf{#3}}
+    {\refPkg[#2]{\textsf{#3}}}%
+}
+\ExplSyntaxOn
+\cs_new_protected:Nn \altsubsupdoc_cs:n
+  {
+   \str_set:Nn \l_tmpa_str { #1 }
+   \exp_args:Ne \texttt{ \c_backslash_str \str_use:N \l_tmpa_str }
+ }
+\cs_generate_variant:Nn \altsubsupdoc_cs:n { e }
+\RenewDocumentCommand{\cs}{ m }{\altsubsupdoc_cs:e { #1} }
+\ExplSyntaxOff
 \newrobustcmd{\tcbIndexPrintOptionCA}[1]{% adapted from \tcbIndexPrintKeyCA
   \tcb@Index@Print@CA{#1}{altsbsp_options}{package option}%
 }
 \newrobustcmd{\tcbIndexPrintOptionC}[1]{% adapted from \tcbIndexPrintKeyCA
   \tcb@Index@Print@C{#1}{altsbsp_options}%
 }
-\DeclareDocumentEnvironment{docOption}{ O{} m }{%
+\DeclareDocumentEnvironment{docOption}{  >{\TrimSpaces} O{} m }{%
   \begin{docKey*}[]
-    [doc name={#2}, doc label={opt:#2}, color key=altsbsp_options, #1]
+    [%
+      doc name  = {#2},
+      doc label = {opt:#2},
+      color key = altsbsp_options,
+      #1
+    ]
     {#2}{}{}%
     \kvtcb@index@command{%
       \kvtcb@doc@sortindex\idx@actual\tcbIndexPrintOptionCA{#2}%

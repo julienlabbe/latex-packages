@@ -1,0 +1,86 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Test of the LaTeX altsubsup package
+% spbmark option
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+\title{Test of the \textsf{altsubsup} package:\texorpdfstring{\\}{} spbmark option}
+\author{Julien Labb\'e}
+
+\usepackage[spbmark]{altsubsup}
+\usepackage{altsubsup-doc}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Default}
+
+\begin{dispExample}
+Text \qquad
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$
+\qquad Text \bigskip
+
+{
+  \itshape\bfseries\sffamily
+  Text \qquad
+  $x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$
+  \qquad Text
+}
+\end{dispExample}
+
+\section{spbmark styles}
+
+\begin{dispExample}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$\\[1em]
+
+\defspbstyle{altsub}{cmd+=\color{red!50}}
+\defspbstyle{altsup}{cmd+=\color{green!50}}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$\\[1em]
+
+\defspbstyle{style1}{cmd+=\color{blue!50}}
+\defspbstyle{style2}{cmd+=\color{purple}}
+\altsubsupset{
+  spbmark-subscript-style = style1,
+  spbmark-superscript-style = style2,
+}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$\\[1em]
+
+\defspbstyle{style3}{cmd+=\color{blue}}
+\altsubsupset{
+  spbmark-style = style3,
+}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$
+\end{dispExample}
+
+\section{Unset and reset}
+
+\begin{dispExample}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$\\[1em]
+
+\altsubsupset{command=\mathbf}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$\\[1em]
+
+\defspbstyle{newstyle}{cmd+=\color{red!50}}
+\altsubsupset{spbmark-style=newstyle}
+$x''^a_b \qquad x^a_b \qquad x^{ab, c}_{de, f} \qquad x^[ab, c]_[de, f]$
+
+\end{dispExample}
+
+\section{Test inside sections}
+
+\subsection{Initial test: $x_[sub]$, $y^[sup]$}
+
+\begin{dispListing}
+\defspbstyle{altsub}{cmd+=\color{blue}}
+\defspbstyle{altsup}{cmd+=\color{teal}}
+\end{dispListing}
+
+\defspbstyle{altsub}{cmd+=\color{blue}}
+\defspbstyle{altsup}{cmd+=\color{teal}}
+
+\subsection{With new styles: $x_[sub]$, $y^[sup]$}
+
+\end{document}
