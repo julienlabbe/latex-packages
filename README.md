@@ -4,8 +4,9 @@ LaTeX packages and other utilities.
 
 ## package altsubsup
 
-A LaTeX package to write alternative and customisable subscripts and
-superscripts, with square brackets.
+A LaTeX package for custom subscripts and superscripts. An alternative
+formatting is used when the subscript or the superscript is written in square
+brackets. By default, it lets you quickly obtain an upright format.
 
 ## package overarrows 
 
